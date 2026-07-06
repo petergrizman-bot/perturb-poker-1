@@ -1,0 +1,41 @@
+# perturb-poker-1 — minimal PUBLIC surface (default-deny whitelist).
+# Published: the serving implementation the validator manifest hashes
+# (implementation_files) + README/LICENSE/deps. NEVER published: trained
+# model weights/artifacts, training pipeline and data, retrain automation,
+# deployment configs, credentials.
+
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/requirements.txt
+!/model
+/model/*
+!/model/poker44_miner.py
+!/model/infer.py
+!/model/pt_features.py
+!/model/pt_model.py
+!/model/features_v2.py
+!/model/poker44_ml
+/model/poker44_ml/*
+!/model/poker44_ml/__init__.py
+!/model/poker44_ml/features.py
+
+# defense-in-depth: never let these in even if the whitelist changes
+.env
+*.env
+model/artifacts/
+model/artifacts_backups/
+model/data_cache/
+train_data/
+*.pkl
+*.joblib
+*.pt
+*.bin
+*.log
+*.jsonl
+__pycache__/
+*.pyc
+catboost_info/
+miner_env/
