@@ -1,41 +1,31 @@
-# perturb-poker-1 — minimal PUBLIC surface (default-deny whitelist).
-# Published: the serving implementation the validator manifest hashes
-# (implementation_files) + README/LICENSE/deps. NEVER published: trained
-# model weights/artifacts, training pipeline and data, retrain automation,
-# deployment configs, credentials.
+# perturb-poker-1 — track everything except secrets, trained weights, and training/.
+# Published: full repo (neurons/, poker44/, scripts, docs, model source, etc.).
+# NEVER published: .env, model artifacts/weights, training pipeline/data.
 
-/*
-!/.gitignore
-!/.gitattributes
-!/LICENSE
-!/README.md
-!/requirements.txt
-!/model
-/model/*
-!/model/poker44_miner.py
-!/model/infer.py
-!/model/pt_features.py
-!/model/pt_model.py
-!/model/features_v2.py
-!/model/poker44_ml
-/model/poker44_ml/*
-!/model/poker44_ml/__init__.py
-!/model/poker44_ml/features.py
-
-# defense-in-depth: never let these in even if the whitelist changes
+# Secrets / credentials
 .env
 *.env
+
+# Training pipeline and data
+training/
+train_data/
+
+# Trained model weights and staging
 model/artifacts/
 model/artifacts_backups/
+model/artifacts_staging/
 model/data_cache/
-train_data/
+
+# Weight/data file formats (defense in depth)
 *.pkl
 *.joblib
 *.pt
 *.bin
-*.log
-*.jsonl
+
+# Runtime / local
 __pycache__/
 *.pyc
+*.log
+*.jsonl
 catboost_info/
 miner_env/
